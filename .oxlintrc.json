@@ -1,0 +1,194 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "jsx-a11y",
+    "vitest",
+    "promise",
+    "import"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/no-danger": "error",
+    "typescript/no-explicit-any": "error",
+    "no-console": [
+      "warn",
+      {
+        "allow": [
+          "error",
+          "warn"
+        ]
+      }
+    ],
+    "eqeqeq": "error",
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": [
+          "**/*.css",
+          "@testing-library/jest-dom/vitest"
+        ]
+      }
+    ],
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/anchor-is-valid": "error",
+    "jsx-a11y/label-has-associated-control": "error",
+    "jsx-a11y/no-autofocus": "error",
+    "jsx-a11y/no-noninteractive-tabindex": "error",
+    "jsx-a11y/role-has-required-aria-props": "error",
+    "jsx-a11y/no-redundant-roles": "error",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "no-underscore-dangle": [
+      "warn",
+      {
+        "allow": [
+          "__wcagLensHighlight"
+        ]
+      }
+    ]
+  },
+  "ignorePatterns": [
+    "dist",
+    "node_modules",
+    "coverage"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "src/core/**"
+      ],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "chrome",
+            "message": "Only src/platform and src/background may call chrome.* APIs."
+          }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/platform/*",
+                  "@/ai/*",
+                  "@/sidepanel/*",
+                  "**/sidepanel/**",
+                  "react",
+                  "react-dom",
+                  "react-dom/*"
+                ],
+                "message": "src/core is pure: it may only import from src/core."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/ai/**"
+      ],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "chrome",
+            "message": "Only src/platform and src/background may call chrome.* APIs."
+          }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/platform/*",
+                  "@/sidepanel/*",
+                  "**/sidepanel/**",
+                  "react",
+                  "react-dom",
+                  "react-dom/*"
+                ],
+                "message": "src/ai may only import from src/core and src/ai."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/platform/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/ai/*",
+                  "@/sidepanel/*",
+                  "**/sidepanel/**",
+                  "react",
+                  "react-dom",
+                  "react-dom/*"
+                ],
+                "message": "src/platform may only import from src/core and src/platform."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/sidepanel/**"
+      ],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "chrome",
+            "message": "Only src/platform and src/background may call chrome.* APIs."
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "**/*.test.ts",
+        "**/*.test.tsx",
+        "src/test/**",
+        "**/__mocks__/**"
+      ],
+      "rules": {
+        "no-restricted-globals": "off",
+        "no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": [
+        "tests/e2e/**",
+        "playwright.config.ts"
+      ],
+      "rules": {
+        "react/rules-of-hooks": "off",
+        "no-restricted-globals": "off"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+name: Fix guidance
+description: Suggest built-in guidance for an accessibility rule, or improve an existing entry. No code needed.
+title: "Fix guidance: <axe rule ID>"
+labels: ["fix guidance", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. WCAG Lens shows this guidance when no AI is available, and gives it to the AI as a reference, so one good entry improves every answer.
+        Please use British English, plain language and short sentences. See [Improving the fix guidance](https://github.com/hemanth09/wcag-lens/blob/main/CONTRIBUTING.md#improving-the-fix-guidance) for tips.
+  - type: input
+    id: rule
+    attributes:
+      label: axe rule ID
+      description: For example `image-alt`. See the [list of axe rules](https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md).
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who is affected
+      description: Who is affected and what happens to them, in one sentence. Start with the people, for example "Screen reader users hear…".
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: How to fix it
+      description: What to do, in one to three short sentences. Prefer native HTML over ARIA.
+    validations:
+      required: true
+  - type: textarea
+    id: before
+    attributes:
+      label: Failing code (optional)
+      description: The smallest example that shows the problem. Never use real personal data.
+      render: html
+  - type: textarea
+    id: after
+    attributes:
+      label: Fixed code (optional)
+      description: The same example, fixed.
+      render: html
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: The WCAG success criterion and anything else you used, for example W3C's Understanding WCAG.
+    validations:
+      required: true

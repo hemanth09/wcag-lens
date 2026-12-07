@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- A page with known WCAG failures, used by the end-to-end tests. Do not fix it. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>WCAG Lens test page</title>
+    <style>
+      .faint { color: #bbb; background: #fff; }
+      /* Hidden until focused, like the GOV.UK skip link (govuk-visually-hidden-focusable). */
+      .skip-link:not(:focus) {
+        position: absolute !important; width: 1px !important; height: 1px !important; margin: 0 !important;
+        overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Outside any landmark, so axe reports it (region), and visually hidden until focused. -->
+    <a href="#main" class="skip-link" id="skip">Skip to main content</a>
+    <h1>Apply for a fishing licence</h1>
+    <h3>Your details</h3>
+
+    <img id="chart" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40" />
+
+    <form action="/submit?session=abc123">
+      <input id="email" type="email" value="jane@example.com" />
+      <button id="icon-button"><svg width="16" height="16"></svg></button>
+    </form>
+
+    <a id="empty-link" href="/profile"></a>
+    <p class="faint">This hint text is too faint to read.</p>
+
+    <iframe src="/frame.html" title="Embedded form" width="200" height="60"></iframe>
+    <!-- data: frames have no origin the extension can be given access to, so they cannot be tested. -->
+    <iframe src="data:text/html,<p>One</p>" title="Untestable one" width="40" height="20"></iframe>
+    <iframe src="data:text/html,<p>Two</p>" title="Untestable two" width="40" height="20"></iframe>
+  </body>
+</html>

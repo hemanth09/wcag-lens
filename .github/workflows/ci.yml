@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # Fail on known high-severity issues in code that ships in the extension.
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npx vite build
+      # Reproducible: prints a SHA-256 that a rebuild of this commit will match.
+      - name: Package extension
+        run: npm run zip
+      # The zip uploaded here is built from this exact commit, so anyone can
+      # check that the Chrome Web Store version matches the public source.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wcag-lens-${{ github.sha }}
+          path: wcag-lens.zip
+          if-no-files-found: error
+
+  e2e:
+    # Loads the built extension into real Chromium: scan journey, access handling
+    # with the real manifest, and an axe self-audit incl. contrast (R6).
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-${{ github.sha }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
