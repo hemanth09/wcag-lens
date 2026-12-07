@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs>
+  <rect width="400" height="280" rx="18" fill="url(#sky)"/>
+  <circle cx="300" cy="80" r="38" fill="#f59e0b" opacity=".85"/>
+  <path d="M0 190 Q90 130 190 175 T400 150 V280 H0 Z" fill="#86c5a3"/>
+  <path d="M0 225 Q120 180 240 215 T400 205 V280 H0 Z" fill="#3f9a72"/>
+  <path d="M0 258 H400 V280 H0 Z" fill="#2f7d5b"/>
+  <g transform="translate(96 132) scale(.95)">
+    <g fill="none" stroke="#1f2933" stroke-width="6"><circle cx="40" cy="98" r="34"/><circle cx="164" cy="98" r="34"/></g>
+    <g fill="none" stroke="#0f6e66" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 98 L92 98 L80 46 Z"/><path d="M80 46 L144 44 L92 98"/><path d="M144 44 L164 98"/>
+    </g>
+    <g fill="none" stroke="#1f2933" stroke-width="6" stroke-linecap="round"><path d="M80 46 L76 32"/><path d="M62 30 L90 30"/><path d="M144 44 L139 28 L156 24"/></g>
+    <circle cx="92" cy="98" r="7" fill="#1f2933"/>
+  </g>
+</svg>

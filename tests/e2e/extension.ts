@@ -3,7 +3,7 @@
  *
  * How it works (Playwright can't click the toolbar icon or open the real side panel):
  * 1. Launch Chromium with dist/ loaded as an unpacked extension.
- * 2. Serve the broken test page at https://wcag-lens.test/ with page.route (no server needed).
+ * 2. Serve the broken test page (or, for screenshots, a demo shop) at https://wcag-lens.test/ with page.route (no server needed).
  * 3. Open the panel's own page, chrome-extension://<id>/sidepanel.html, in a second tab.
  * 4. Make chrome.tabs.query({ active: true }) inside the panel return the test page's
  *    tab, because the panel tab itself is the active one here.
@@ -22,9 +22,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 export const TEST_PAGE_URL = 'https://wcag-lens.test/apply';
-const TEST_PAGE_HTML = readFileSync(resolve(import.meta.dirname, 'fixtures/broken-page.html'), 'utf8');
+const FIXTURES = resolve(import.meta.dirname, 'fixtures');
 // Loaded in an iframe by the test page, to check that frames are scanned too.
-const FRAME_HTML = readFileSync(resolve(import.meta.dirname, 'fixtures/frame.html'), 'utf8');
+const FRAME_HTML = readFileSync(join(FIXTURES, 'frame.html'), 'utf8');
 const DIST = resolve(import.meta.dirname, '../../dist');
 
 export type Access = 'real' | 'granted';
@@ -35,6 +35,8 @@ interface WorkerFixtures {
 }
 
 interface TestFixtures {
+  /** The fixture served as the test page: the broken page, or the screenshots' demo shop. */
+  testPageFile: 'broken-page.html' | 'demo-page.html';
   context: BrowserContext;
   extensionId: string;
   /** The website being scanned. */
@@ -56,6 +58,7 @@ function grantedCopy(): string {
 
 export const test = base.extend<TestFixtures, WorkerFixtures>({
   access: ['real', { option: true, scope: 'worker' }],
+  testPageFile: ['broken-page.html', { option: true }],
 
   extensionDir: [
     async ({ access }, use) => {
@@ -73,19 +76,22 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
     { scope: 'worker' },
   ],
 
-  context: async ({ extensionDir }, use) => {
+  context: async ({ extensionDir, testPageFile }, use) => {
     const context = await chromium.launchPersistentContext('', {
       // The full Chromium build: its new headless mode can load extensions.
       channel: 'chromium',
       args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`],
     });
-    await context.route('https://wcag-lens.test/**', (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: 'text/html',
-        body: new URL(route.request().url()).pathname === '/frame.html' ? FRAME_HTML : TEST_PAGE_HTML,
-      }),
-    );
+    const pageHtml = readFileSync(join(FIXTURES, testPageFile), 'utf8');
+    await context.route('https://wcag-lens.test/**', (route) => {
+      const path = new URL(route.request().url()).pathname;
+      // The demo page's pictures: fixtures/img/<name>.svg, served at /img/<name>.svg.
+      const image = /^\/img\/([\w-]+\.svg)$/.exec(path);
+      if (image) {
+        return route.fulfill({ contentType: 'image/svg+xml', body: readFileSync(join(FIXTURES, 'img', image[1]!)) });
+      }
+      return route.fulfill({ status: 200, contentType: 'text/html', body: path === '/frame.html' ? FRAME_HTML : pageHtml });
+    });
     await use(context);
     await context.close();
   },

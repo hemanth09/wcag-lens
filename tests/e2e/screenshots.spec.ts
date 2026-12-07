@@ -1,6 +1,7 @@
 /**
  * Generates the README and Chrome Web Store screenshots (1280 × 800) from the
- * built extension: the test page on the left, the side panel on the right.
+ * built extension: a made-up shop page on the left (fixtures/demo-page.html, which has
+ * real-looking pictures and common failures), the side panel on the right.
  *
  * Run with `npm run screenshots`. It has its own Playwright config
  * (playwright.screenshots.config.ts), so normal test runs and CI never run it.
@@ -11,7 +12,7 @@ import { resolve } from 'node:path';
 import type { BrowserContext, Page } from '@playwright/test';
 import { expect, test } from './extension';
 
-test.use({ access: 'granted' });
+test.use({ access: 'granted', testPageFile: 'demo-page.html' });
 
 const OUT = resolve(import.meta.dirname, '../../docs/images');
 const WIDTH = 1280;
@@ -57,7 +58,7 @@ test('scan results', async ({ context, testPage, panel }) => {
 test('an issue shown on the page, with a suggested fix', async ({ context, testPage, panel }) => {
   await setSizes(testPage, panel);
   await panel.getByRole('button', { name: 'Scan this page' }).click();
-  const toggle = panel.getByRole('button', { name: /Form elements must have labels/ });
+  const toggle = panel.getByRole('button', { name: /Images must have alternative text/ });
   await toggle.click();
   // The first element in this (now open) issue, not in another, collapsed one.
   const row = panel.locator('article', { has: toggle }).locator('.node').first();

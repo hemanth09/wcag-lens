@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  A made-up bike shop, used only for the README and Chrome Web Store screenshots
+  (tests/e2e/screenshots.spec.ts). It looks polished but has common accessibility
+  failures on purpose: images without alt text, an icon-only button, a field with
+  only a placeholder, and faint text. Do not fix it.
+-->
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fernbrook Cycles: bikes for every ride</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #1f2933; background: #fffdf8; }
+      header { display: flex; align-items: center; justify-content: space-between; padding: 18px 36px; border-bottom: 1px solid #ece6da; background: #fff; }
+      .logo { font-weight: 800; font-size: 21px; letter-spacing: -.3px; color: #0f6e66; text-decoration: none; }
+      nav a { margin-left: 22px; color: #1f2933; text-decoration: none; font-weight: 600; font-size: 15px; }
+      .hero { display: flex; align-items: center; gap: 28px; padding: 30px 36px 20px; }
+      .hero-text { flex: 1; }
+      .kicker { color: #c8c2b6; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 6px; }
+      h1 { font-size: 38px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -.8px; }
+      .hero-text p { margin: 0 0 18px; color: #52606d; }
+      .cta { display: inline-block; background: #0f6e66; color: #fff; font-weight: 700; padding: 11px 20px; border-radius: 10px; text-decoration: none; }
+      .hero-img { width: 330px; height: 231px; border-radius: 18px; }
+      h2 { font-size: 22px; margin: 6px 36px 12px; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 36px; }
+      .card { position: relative; background: #fff; border: 1px solid #ece6da; border-radius: 14px; overflow: hidden; }
+      .card img { display: block; width: 100%; height: auto; }
+      .card-body { padding: 10px 14px 12px; }
+      .card h3 { font-size: 16px; margin: 0; }
+      .price { font-weight: 700; margin: 2px 0 0; }
+      .note { color: #c8c2b6; font-size: 13px; margin: 0; }
+      .save { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+      .newsletter { display: flex; align-items: center; gap: 10px; margin: 20px 36px; padding: 16px 18px; background: #0f6e66; border-radius: 14px; color: #fff; }
+      .newsletter strong { flex: 1; }
+      .newsletter input { width: 220px; padding: 9px 12px; border: 0; border-radius: 8px; font: inherit; }
+      .newsletter button { padding: 9px 16px; border: 0; border-radius: 8px; background: #ffdd00; color: #0b0c0c; font: inherit; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/">Fernbrook Cycles</a>
+      <nav><a href="/bikes">Bikes</a><a href="/repairs">Repairs</a><a href="/hire">Hire</a><a href="/basket">Basket</a></nav>
+    </header>
+
+    <div class="hero">
+      <div class="hero-text">
+        <p class="kicker">Spring collection</p>
+        <h1>Ride further this spring</h1>
+        <p>Hand-built bikes, free fitting and a year of servicing with every bike.</p>
+        <a class="cta" href="/bikes">Shop bikes</a>
+      </div>
+      <img class="hero-img" src="/img/hero.svg" />
+    </div>
+
+    <h2>Popular this week</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="/img/city-bike.svg" />
+        <button class="save"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z" fill="none" stroke="#c2410c" stroke-width="2"/></svg></button>
+        <div class="card-body"><h3>Commuter 7</h3><p class="price">£649</p><p class="note">Free delivery</p></div>
+      </div>
+      <div class="card">
+        <img src="/img/road-bike.svg" />
+        <button class="save"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z" fill="none" stroke="#c2410c" stroke-width="2"/></svg></button>
+        <div class="card-body"><h3>Tempo Road</h3><p class="price">£1,149</p><p class="note">Free delivery</p></div>
+      </div>
+      <div class="card">
+        <img src="/img/kids-bike.svg" />
+        <button class="save"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z" fill="none" stroke="#c2410c" stroke-width="2"/></svg></button>
+        <div class="card-body"><h3>Little Rider 20</h3><p class="price">£289</p><p class="note">Free delivery</p></div>
+      </div>
+    </div>
+
+    <form class="newsletter" action="/newsletter">
+      <strong>Get 10% off your first service</strong>
+      <input type="email" placeholder="Your email address" />
+      <button>Sign up</button>
+    </form>
+  </body>
+</html>
