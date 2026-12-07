@@ -34,7 +34,7 @@ Automated tools, including this one, find only some accessibility problems. Alwa
 <details>
 <summary>Watch a 30-second demo (video, no sound)</summary>
 
-[Open the demo video (30 seconds, MP4)](docs/images/demo.mp4)
+https://github.com/user-attachments/assets/21e3e909-ba44-45d8-9db8-48ea67735cea
 
 In the demo, WCAG Lens scans W3C's Before and After Demonstration page, which is inaccessible on purpose, and finds 69 issues. It opens "Images must have alternative text", marks one image on the page with a card showing its size, role and accessible name, then asks Claude to explain and fix it. Claude's answer says who is affected and gives the fixed code, which is copied with one click.
 

@@ -9,5 +9,7 @@ test-results/
 playwright-report/
 blob-report/
 
-# Raw screen recordings: only the converted docs/images/demo.mp4 is published.
+# Screen recordings and local video copies. The demo video is hosted by GitHub
+# and linked from the README, so videos are never committed.
 *.mov
+*.mp4
