@@ -42,7 +42,7 @@ In the demo, WCAG Lens scans W3C's Before and After Demonstration page, which is
 
 ## Install
 
-- **Chrome Web Store:** _link coming soon_ <!-- Replace with the store link once published. -->
+- **Chrome Web Store:** [WCAG Lens](https://chromewebstore.google.com/detail/klloclbogfejodnnkfjagijokhmofajh?utm_source=item-share-cb)
 - **From source:**
   1. Run `npm install`, then `npm run build`.
   2. Go to `chrome://extensions` and turn on **Developer mode**.
