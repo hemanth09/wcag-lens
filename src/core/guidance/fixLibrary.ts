@@ -52,6 +52,15 @@ export const FIX_LIBRARY: Record<string, FixEntry> = {
       after: '<button aria-label="Close menu"><svg aria-hidden="true">…</svg></button>',
     },
   },
+  'input-button-name': {
+    whoIsAffected: 'Screen reader users may hear an unnamed button and cannot tell what activating it will do.',
+    howToFix:
+      'Set the value of the input button to a short action label, such as “Check availability”. If you use a button element instead, put the action in its visible text.',
+    example: {
+      before: '<input type="button" value="">',
+      after: '<input type="button" value="Check availability">',
+    },
+  },
   'link-name': {
     whoIsAffected: 'Screen reader users hear "link" with no destination or purpose.',
     howToFix:
