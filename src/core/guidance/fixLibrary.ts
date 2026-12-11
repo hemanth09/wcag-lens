@@ -23,6 +23,15 @@ export const FIX_LIBRARY: Record<string, FixEntry> = {
       after: '<img src="chart.png" alt="Applications rose 20% from March to June">',
     },
   },
+  'svg-img-alt': {
+    whoIsAffected: 'Screen reader users hear an unnamed graphic and miss the information it conveys.',
+    howToFix:
+      'Give the SVG a short title that describes what the image conveys and link to it with aria-labelledby. Hide purely decorative SVGs with aria-hidden="true".',
+    example: {
+      before: '<svg role="img" viewBox="0 0 12 12"><path d="M1 10L5 6L8 7L11 2" fill="none" stroke="currentColor"/></svg>',
+      after: '<svg role="img" aria-labelledby="trend-title" viewBox="0 0 12 12"><title id="trend-title">Sales are rising</title><path d="M1 10L5 6L8 7L11 2" fill="none" stroke="currentColor"/></svg>',
+    },
+  },
   'color-contrast': {
     whoIsAffected: 'People with low vision or colour blindness, and anyone reading in bright light.',
     howToFix:
