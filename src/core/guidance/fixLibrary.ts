@@ -116,6 +116,15 @@ export const FIX_LIBRARY: Record<string, FixEntry> = {
     },
     govukTip: 'Use govukCheckboxes rather than a custom checkbox.',
   },
+  'aria-required-children': {
+    whoIsAffected: 'Screen reader users can hear that a list or widget is present and miss the items it contains.',
+    howToFix:
+      'Use native HTML where it fits, such as a <ul> containing <li> elements. For a custom ARIA widget, give its children the roles required by the container role.',
+    example: {
+      before: '<div role="list"><div>Standard delivery</div></div>',
+      after: '<ul><li>Standard delivery</li></ul>',
+    },
+  },
   'aria-valid-attr-value': {
     whoIsAffected: 'Assistive technology may ignore or misreport the element.',
     howToFix:
