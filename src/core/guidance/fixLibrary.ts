@@ -83,6 +83,12 @@ export const FIX_LIBRARY: Record<string, FixEntry> = {
       'Use headings in order (h1, then h2, then h3) without skipping levels. Choose the level by structure, and use CSS for size.',
     example: { before: '<h1>Apply</h1>\n<h3>Your details</h3>', after: '<h1>Apply</h1>\n<h2>Your details</h2>' },
   },
+  'empty-heading': {
+    whoIsAffected: 'Screen reader users navigating by heading hear a blank stop and cannot tell what the section is about.',
+    howToFix:
+      'Give the heading visible text that describes the section. If the heading is only there for spacing, remove it and use CSS for the spacing.',
+    example: { before: '<h2></h2>', after: '<h2>Delivery options</h2>' },
+  },
   'page-has-heading-one': {
     whoIsAffected: 'Screen reader users expect an h1 to find the main topic of the page.',
     howToFix: 'Add exactly one <h1> that describes the main purpose of the page.',
