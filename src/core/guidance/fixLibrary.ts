@@ -64,7 +64,7 @@ export const FIX_LIBRARY: Record<string, FixEntry> = {
   'link-in-text-block': {
     whoIsAffected: 'People with colour vision deficiencies may miss links that are marked only by a change of colour.',
     howToFix:
-      'Underline links in running text. Keep the underline visible before the link receives hover or keyboard focus.',
+      'Underline links in running text. Do not show the underline only on hover or focus.',
     example: {
       before: '<p>You can send unused items back within 30 days. Read the <a href="/returns" style="color: #222; text-decoration: none">returns policy</a> for instructions.</p>',
       after: '<p>You can send unused items back within 30 days. Read the <a href="/returns" style="color: #222; text-decoration: underline">returns policy</a> for instructions.</p>',
