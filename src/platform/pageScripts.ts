@@ -6,7 +6,7 @@
  */
 
 /**
- * Runs axe on the page. `axe` is defined on window by axe.min.js, injected just before.
+ * Runs axe on the page. `axe` is defined on window by axe.js, injected just before.
  *
  * Results are cut down here, in the page, to what the panel uses: each failing
  * rule with its elements' selector, HTML and summary, and how many frames axe

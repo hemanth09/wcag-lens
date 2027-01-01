@@ -26,7 +26,7 @@ Toolbar icon click ──► src/background (opens the side panel; the click gra
         ▼                          ▼                             ▼
   platform/scanner.ts         ai/explain.ts                core/report/markdownReport.ts
   chrome.scripting:           chooseEngine(settings):
-  1. inject axe.min.js         'off'      → built-in guidance
+  1. inject axe.js             'off'      → built-in guidance
   2. run axe (pageScripts)     'claude'   → Claude if a key is saved
   3. mark an element           'auto'     → Gemini Nano if available
         │                          │

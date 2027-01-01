@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { AXE_SCRIPT_FILE } from '@/core/axe/config';
 
 const root = resolve(import.meta.dirname, '../..');
 const read = (file: string) => readFileSync(resolve(root, file), 'utf8');
@@ -46,6 +47,15 @@ describe('manifest', () => {
   it('explains every permission in PRIVACY.md', () => {
     const privacy = read('PRIVACY.md');
     for (const permission of manifest.permissions) expect(privacy).toContain(`\`${permission}\``);
+  });
+});
+
+describe('code readability (Chrome Web Store policy)', () => {
+  it('ships readable code, not minified', async () => {
+    const { default: config } = await import('../../vite.config');
+    expect(config.build?.minify).toBe(false);
+    expect(AXE_SCRIPT_FILE).toBe('axe.js');
+    expect(read('vite.config.ts')).toContain("require.resolve('axe-core/axe.js')");
   });
 });
 

@@ -17,7 +17,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
  */
 async function audit(panel: Page, extensionId: string): Promise<string[]> {
   const loaded = await panel.evaluate(() => 'axe' in window);
-  if (!loaded) await panel.addScriptTag({ url: `chrome-extension://${extensionId}/axe.min.js` });
+  if (!loaded) await panel.addScriptTag({ url: `chrome-extension://${extensionId}/axe.js` });
   return panel.evaluate(async (tags) => {
     const axe = (window as unknown as {
       axe: { run: (ctx: Document, opts: unknown) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> };

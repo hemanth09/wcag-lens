@@ -74,7 +74,7 @@ These have caused bugs before:
 - **Tab events fire for every window.** Filter by the panel's own window (`chrome.windows.getCurrent()`), or activity in another window clears this panel's results.
 - **`chrome.permissions.request` must be called directly from a user click.** Don't `await` anything before it, not even `permissions.contains`.
 - **Never open a permission prompt from a radio button's `onChange`.** Arrow keys select radios as they move, so keyboard users would get a prompt just by passing an option.
-- **The extension's Content Security Policy blocks inline scripts.** In tests, inject axe from `chrome-extension://<id>/axe.min.js`.
+- **The extension's Content Security Policy blocks inline scripts.** In tests, inject axe from `chrome-extension://<id>/axe.js`.
 - **`chrome.storage.local` is readable by scripts the extension runs in web pages by default.** `protectStorage()` limits it to the extension's own pages; keep calling it from the service worker and `loadSettings`. An end-to-end test checks this.
 - **Never highlight by restyling the page's element.** Visually hidden elements (for example skip links that only appear on keyboard focus, hidden with `clip` and `clip-path: inset(50%)`) and pages with `outline: none !important` hide it. Draw a separate box over the page instead.
 - **Structured outputs on the Claude API** use `output_config: { format: { type: 'json_schema', schema } }`, need no beta header, and can't be combined with an assistant prefill. Every object in the schema needs `additionalProperties: false`. Keep `parseModelReply` as a safety net, because on-device AI still needs it.

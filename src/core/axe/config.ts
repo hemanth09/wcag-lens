@@ -2,7 +2,7 @@
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] as const;
 
 /** File name of the bundled axe-core script (copied into dist/ by vite.config.ts). */
-export const AXE_SCRIPT_FILE = 'axe.min.js';
+export const AXE_SCRIPT_FILE = 'axe.js';
 
 /**
  * Elements inside iframes or shadow DOM have multi-part targets. We can only reach

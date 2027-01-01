@@ -173,4 +173,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md#improving-the-fix-guidance) for how to add
 
 WCAG Lens is released under the [MIT Licence](LICENSE).
 
-It includes [axe-core](https://github.com/dequelabs/axe-core) by Deque Systems, unmodified, under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/). Its licence notice is kept at the top of `axe.min.js` in every build. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+It includes [axe-core](https://github.com/dequelabs/axe-core) by Deque Systems, unmodified, under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/). Its licence notice is kept at the top of `axe.js` in every build. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

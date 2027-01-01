@@ -7,7 +7,7 @@ WCAG Lens is released under the MIT Licence (see [LICENSE](LICENSE)). The extens
 - **Copyright:** © 2015 – 2026 Deque Systems, Inc.
 - **Licence:** [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/)
 - **Source code:** <https://github.com/dequelabs/axe-core>
-- **Use in WCAG Lens:** included unmodified as `axe.min.js`, copied from the `axe-core` npm package at build time. Its original licence notice is kept at the top of the file.
+- **Use in WCAG Lens:** included unmodified as `axe.js`, copied from the `axe-core` npm package at build time. Its original licence notice is kept at the top of the file.
 
 ## React, React DOM and Scheduler
 

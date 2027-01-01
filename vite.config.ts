@@ -9,8 +9,11 @@ const require = createRequire(import.meta.url);
 
 /**
  * Copies axe-core's prebuilt script into the extension so it can be injected
- * into pages with chrome.scripting.executeScript({ files: ['axe.min.js'] }).
+ * into pages with chrome.scripting.executeScript({ files: ['axe.js'] }).
  * Bundling it locally means no remote code is ever loaded (an MV3 requirement).
+ *
+ * This is axe-core's readable build, not axe.min.js: the Chrome Web Store flagged
+ * the minified file as obfuscated code ("Red Titanium").
  */
 function copyAxe(): Plugin {
   return {
@@ -18,8 +21,8 @@ function copyAxe(): Plugin {
     generateBundle() {
       this.emitFile({
         type: 'asset',
-        fileName: 'axe.min.js',
-        source: readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'),
+        fileName: 'axe.js',
+        source: readFileSync(require.resolve('axe-core/axe.js'), 'utf8'),
       });
     },
   };
@@ -34,8 +37,8 @@ export const BUNDLED_LICENCES = [
 ];
 
 /**
- * Writes THIRD-PARTY-NOTICES.txt into the extension. The production build strips
- * licence comments from bundled code, but the MIT and MPL licences require their
+ * Writes THIRD-PARTY-NOTICES.txt into the extension. The build does not
+ * reliably keep licence comments from bundled code, but the MIT and MPL licences require their
  * notices to travel with every copy, so they are collected here from each
  * package's own licence files.
  */
@@ -68,6 +71,8 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     sourcemap: false,
+    // Ship readable code, so store reviewers and users can check it against the source (R8).
+    minify: false,
     rollupOptions: {
       input: {
         sidepanel: resolve(import.meta.dirname, 'sidepanel.html'),
