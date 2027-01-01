@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "WCAG Lens: Free AI Accessibility Checker & Fixer",
   "short_name": "WCAG Lens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find WCAG 2.2 accessibility issues on any page and get AI code fixes for HTML, React and Nunjucks. Private: runs on your device.",
   "minimum_chrome_version": "138",
   "icons": {

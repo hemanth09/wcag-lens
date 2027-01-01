@@ -1,6 +1,6 @@
 {
   "name": "wcag-lens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Free, private accessibility checker for Google Chrome: finds WCAG 2.2 issues and gives AI code fixes for HTML, React and Nunjucks.",
   "keywords": [
     "accessibility",

@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-Ready-to-paste copy for the WCAG Lens listing (version 1.0.0). Keep it in step with `public/manifest.json` and [PRIVACY.md](../PRIVACY.md).
+Ready-to-paste copy for the WCAG Lens listing (version 1.0.1). Keep it in step with `public/manifest.json` and [PRIVACY.md](../PRIVACY.md).
 
 ## Title
 
